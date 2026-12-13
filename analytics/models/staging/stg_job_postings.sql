@@ -32,7 +32,7 @@ search_term,
 search_location,
 {%  for keyword in extension_keywords %}
     array_contains(job_extension,'{{keyword}}')
-    AS has_{{ keyword | lower | replace(' ','_')}}
+    AS has_{{ slugify(keyword)}}
     {{- "," if not loop.last}}
 {%-  endfor %}
 FROM PARSED
