@@ -18,9 +18,10 @@ PARSED AS (
 CLEANED AS (
 SELECT
 job_id,
+job_title,
 company_name,
 job_location,
-job_via,
+regexp_replace(job_via, '^via ', '') AS source_platform,
 job_posted_at,
 job_schedule_type,
 job_work_from_home,
