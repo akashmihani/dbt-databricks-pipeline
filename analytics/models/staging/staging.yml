@@ -13,6 +13,10 @@ models:
           promised, and tested, at fct_job_postings.
       - name: search_term
         description: The role the scraper searched for; exactly three values by construction.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Data Engineer','Data Analyst','Data Scientist']
       - name: search_date
         description: Scrape day; doubles as the incremental high-water mark in fct_job_postings.
       - name: searched_at
@@ -33,6 +37,12 @@ models:
           the wild, including combos like 'Full-time and Part-time' (25,242 rows), so the naive
           four-value test below fails 28,776 rows by design: the 3.09.2 finding, kept visible at
           warn severity instead of silently "fixed".
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Full-time','Part-time','Contractor','Internship']
+              config:
+                severity: warn  
       - name: job_work_from_home
         description: True when the posting is flagged remote.
       - name: job_posted_at
@@ -44,8 +54,12 @@ models:
         description: Raw salary text, kept unparsed; the snapshot lesson diffs it across scrapes.
       - name: salary_min
         description: Lower bound parsed from the salary text; the single value when no range is given.
+        data_tests:
+          - non_negative
       - name: salary_max
         description: Upper bound parsed from the salary text; the single value when no range is given.
+        data_tests:
+          - non_negative        
       - name: salary_avg
         description: >
           THE standard salary measure: midpoint of the parsed range (a single value is its
