@@ -41,3 +41,8 @@ where search_date='2026-06-30'
 
 */
 
+select * from dev.marts.dim_skill;
+
+select * from dev.marts.bridge_job_skills;
+
+DELETE FROM dev.marts.dim_skill
