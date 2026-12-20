@@ -94,10 +94,19 @@ models:
           Every row's parent exists in stg_job_postings; the course export's join guarantees
           it, so the relationships test passes by construction. Same assertion the datanerd
           pipeline runs nightly in production, where integrity is a real risk.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_job_postings')
+                field: job_id
       - name: skill_id
         description: Skill key; categorized by the skill_categories seed via dim_skill.
+        data_tests:
+          - not_null
       - name: skill_keyword
         description: Skill text as extracted, trimmed.
+        
 unit_tests:
   - name: test_parse_salary_shape
     description:  "This handles a salary range"

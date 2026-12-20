@@ -79,6 +79,9 @@ models:
     columns:
       - name: skill_id
         description: Skill key from the seed.
+        data_tests:
+          - not_null
+          - unique        
       - name: display_name
         description: Human-readable skill name.
       - name: category

@@ -9,6 +9,9 @@ models:
     columns:
       - name: skill_id
         description: Skill key; the grain.
+        data_tests:
+          - not_null
+          - unique
       - name: postings_with_skill
         description: >
           Distinct jobs observed with this skill in staging. Orphan rows would count

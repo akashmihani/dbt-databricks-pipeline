@@ -78,7 +78,7 @@ The marts keep each job's **latest** scrape — the snapshot table keeps **every
 
 Structure, tests, and column descriptions were written along the way — the docs site is a rendering of work already done:
 
-**→ [akashmihani.github.io/dbt-databricks-pipeline](https://github.com/akashmihani/dbt-databricks-pipeline)**
+**→ [akashmihani.github.io/dbt-databricks-pipeline](https://akashmihani.github.io/dbt-databricks-pipeline/)**
 
 The site shows:
 
@@ -124,4 +124,4 @@ Backfill a year of snapshot history in one query: paste [`scripts/backfill_job_p
 
 ---
 
-*Reference build for Project #2 of the [dbt for Data Analytics & Engineering course](https://www.lukebarousse.com) (lessons 3.01–4.02) — students build this repo themselves and compare against this version. Dataset: real job postings scraped daily, July 2025 – June 2026.*
+*Reference build for Project #2 of the [dbt for Data Analytics, Engineering course and Data Agent projects](https://github.com/akashmihani/) (lessons 3.01–4.02) — students build this repo themselves and compare against this version. Dataset: real job postings scraped daily, July 2025 – June 2026.*
