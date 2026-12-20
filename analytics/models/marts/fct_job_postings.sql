@@ -1,3 +1,11 @@
+{{ 
+    config(
+        materialized='incremental',
+        incremental_strategy='merge',
+        unique_key='job_id'
+        ) 
+}}
+
 WITH job_postings AS (
     SELECT * FROM {{ ref('stg_job_postings') }}
 )
@@ -22,6 +30,11 @@ SELECT
     has_paid_time_off,
     has_no_degree_mentioned
 FROM job_postings
+
+{% if dbt.is_incremental() %}
+WHERE search_date>(SELECT MAX(search_date) from {{ this }})
+{% endif %}
+
 QUALIFY row_number() OVER (
     PARTITION BY job_id
     ORDER BY search_date DESC
