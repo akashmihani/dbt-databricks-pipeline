@@ -1,23 +1,30 @@
-name: analytics
-
-profile: databricks
+name: 'analytics'
+profile: 'databricks'
 
 clean-targets:
-  - "targets"
-  - "dbt-packages"
+  - "target"
+  - "dbt_packages"
 
 models:
   analytics:
+    +persist_docs:
+      relation: true
+      columns: true
     staging:
       +materialized: view
       +schema: staging
+      +docs:
+        node_color: "#cd7f32" # Bronze
     intermediate:
       +materialized: view
       +schema: intermediate
+      +docs:
+        node_color: "#708090" # Slate / Silver
     marts:
       +materialized: table
       +schema: marts
-      
+      +docs:
+        node_color: "gold"    # Gold
 seeds:
   analytics:
-    +schema: seeds     
+    +schema: seeds
